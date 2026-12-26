@@ -2,7 +2,11 @@
 
 A browser-based stickman animation editor with WebM video export.
 
-**Live app:** https://klickstudiomarketing-lang.github.io/stickman-animation/
+**GitHub Pages URL:** https://klickstudiomarketing-lang.github.io/stickman-animation/ (available after enabling Pages once in the repository settings)
+
+## Enable GitHub Pages
+
+The repository includes a GitHub Actions deployment workflow. In **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The workflow will then deploy the app on every push to `main`.
 
 ## Use the app
 
