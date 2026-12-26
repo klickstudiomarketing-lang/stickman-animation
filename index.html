@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stickman Animation</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Stickman</span>
+        </div>
+        <div class="header-actions">
+          <button class="export-button" id="exportButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4" /></svg>
+            <span>Create video</span>
+          </button>
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <button class="tool-button active" type="button" title="Animation" aria-label="Animation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+            <button class="tool-button" type="button" title="Add keyframe" aria-label="Add keyframe" id="addKeyframe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" /><path d="M12 8v8M8 12h8" /></svg>
+            </button>
+          </div>
+
+          <div class="canvas" id="canvas">
+            <div class="canvas-grid"></div>
+            <svg class="stickman" id="stickman" viewBox="0 0 320 420" aria-label="Animated stickman">
+              <g class="stick-figure">
+                <circle class="head" cx="160" cy="82" r="34" />
+                <path class="face" d="M150 78h.1M170 78h.1M150 94c7 6 13 6 20 0" />
+                <path class="body" d="M160 116v150" />
+                <path class="limb arm-left" d="M160 145c-38 20-54 48-66 78" />
+                <path class="limb arm-right" d="M160 145c38 20 54 48 66 78" />
+                <path class="limb leg-left" d="M160 266c-28 34-43 62-51 98" />
+                <path class="limb leg-right" d="M160 266c28 34 43 62 51 98" />
+              </g>
+              <ellipse class="shadow" cx="160" cy="372" rx="84" ry="12" />
+            </svg>
+          </div>
+
+          <div class="timeline">
+            <button class="play-button" id="playButton" type="button" aria-label="Pause animation">
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+            <span class="time" id="time">00:00</span>
+            <div class="track">
+              <div class="track-progress" id="trackProgress"></div>
+              <button class="keyframe" id="keyframe" type="button" aria-label="Keyframe" style="left: 0%"></button>
+            </div>
+            <span class="duration" id="durationDisplay">00:12</span>
+          </div>
+          <div class="export-status" id="exportStatus" role="status" aria-live="polite"></div>
+          <a class="video-download" id="videoDownload" hidden>Download video</a>
+        </div>
+
+        <aside class="properties">
+          <div class="panel-heading">
+            <h2>Properties</h2>
+            <button class="close-button" type="button" aria-label="Close properties">&times;</button>
+          </div>
+
+          <div class="property-section">
+            <h3>Animation</h3>
+            <label class="field">
+              <span>Type</span>
+              <select id="animationType">
+                <option value="walk">Walk cycle</option>
+                <option value="wave">Wave</option>
+                <option value="jump">Jump</option>
+                <option value="dance">Dance</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Duration</span>
+              <div class="stepper">
+                <button type="button" id="durationDown" aria-label="Decrease duration">&minus;</button>
+                <input id="duration" type="number" min="1" max="20" value="12" />
+                <span>sec</span>
+                <button type="button" id="durationUp" aria-label="Increase duration">+</button>
+              </div>
+            </label>
+            <label class="toggle-row">
+              <span>Loop</span>
+              <input type="checkbox" id="loop" checked />
+              <span class="toggle"></span>
+            </label>
+          </div>
+
+          <div class="property-section">
+            <h3>Motion</h3>
+            <label class="range-row">
+              <span>Speed</span>
+              <output id="speedValue">1.0×</output>
+              <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+            </label>
+            <label class="range-row">
+              <span>Scale</span>
+              <output id="scaleValue">100%</output>
+              <input id="scale" type="range" min="60" max="140" step="5" value="100" />
+            </label>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
